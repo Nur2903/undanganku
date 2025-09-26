@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Pernikahan</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      background: #f8f5f0;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      padding: 40px;
+      background: #c9a27d;
+      color: white;
+    }
+    .nama-tamu {
+      font-size: 1.2em;
+      margin-top: 15px;
+    }
+    .slideshow {
+      max-width: 400px;
+      margin: 20px auto;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    .slideshow img {
+      width: 100%;
+      display: none;
+    }
+    .info {
+      margin: 30px;
+      font-size: 1.1em;
+    }
+    .music-btn {
+      background: #c9a27d;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    footer {
+      background: #c9a27d;
+      color: white;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Undangan Pernikahan</h1>
+    <p>Rina & Budi</p>
+    <div class="nama-tamu" id="namaTamu"></div>
+  </header>
+
+  <!-- Slideshow Foto -->
+  <div class="slideshow">
+    <img src="foto1.jpg" style="display:block;">
+    <img src="foto2.jpg">
+    <img src="foto3.jpg">
+  </div>
+
+  <!-- Info Acara -->
+  <div class="info">
+    <p>Dengan hormat kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.</p>
+    <p><b>Tanggal:</b> 20 Oktober 2025</p>
+    <p><b>Tempat:</b> Gedung Serbaguna, Jakarta</p>
+  </div>
+
+  <!-- Tombol Musik -->
+  <button class="music-btn" onclick="toggleMusic()">🎵 Putar Musik</button>
+  <audio id="bgMusic" loop>
+    <source src="musik.mp3" type="audio/mpeg">
+  </audio>
+
+  <footer>
+    <p>Terima kasih atas doa restu dan kehadirannya</p>
+  </footer>
+
+  <script>
+    // === Nama Tamu dari URL ===
+    const urlParams = new URLSearchParams(window.location.search);
+    const nama = urlParams.get('to');
+    if (nama) {
+      document.getElementById("namaTamu").textContent = "Kepada Yth. " + nama;
+    }
+
+    // === Slideshow Foto ===
+    let slideIndex = 0;
+    const slides = document.querySelectorAll(".slideshow img");
+    function showSlides() {
+      slides.forEach(slide => slide.style.display = "none");
+      slideIndex++;
+      if (slideIndex > slides.length) slideIndex = 1;
+      slides[slideIndex-1].style.display = "block";
+      setTimeout(showSlides, 3000); // ganti tiap 3 detik
+    }
+    showSlides();
+
+    // === Musik ===
+    const music = document.getElementById("bgMusic");
+    let isPlaying = false;
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        isPlaying = false;
+        event.target.textContent = "🎵 Putar Musik";
+      } else {
+        music.play();
+        isPlaying = true;
+        event.target.textContent = "⏸ Hentikan Musik";
+      }
+    }
+  </script>
+
+</body>
+</html>
